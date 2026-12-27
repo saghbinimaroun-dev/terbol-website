@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="language.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="supabase-config.js" defer></script>
+    <script src="my website 3.js" defer></script>
+    <link rel="stylesheet" href="my website 1.css">
+    <title>Account | Terbol green land</title>
+</head>
+<body>
+
+    <header>
+
+      <a class="site-name" href="my website.html" data-t>Terbol green land</a>
+
+      <button type="button" id="language-btn">عربي</button>
+      <button type="button" id="menu-btn" aria-expanded="false" aria-controls="menu" data-t>Menu</button>
+
+      <nav id="menu">
+         <a href="my website.html" data-t>Home</a>
+         <a href="news.html" data-t>News</a>
+         <a href="activities.html" data-t>Activities</a>
+         <a href="stores.html" data-t>Stores</a>
+         <a href="party.html" data-t>Events</a>
+         <a href="gallery.html" data-t>Gallery</a>
+         <a href="numbers.html" data-t>Numbers</a>
+         <a href="comments.html" data-t>Comments</a>
+         <a href="account.html" aria-current="page" data-t>Account</a>
+      </nav>
+
+    </header>
+
+    <main>
+
+        <section class="admin-dashboard" id="account-page">
+
+            <p id="page-check" data-t>Loading... If this message stays here, the page is not working. Extract the zip file first, then open this page again from the new folder.</p>
+
+            <div id="account-info" hidden>
+
+                <h2 data-t>My Account</h2>
+
+                <p id="account-name"></p>
+                <p id="admin-link" hidden><a href="admin.html" data-t>Open the Admin Dashboard</a></p>
+
+                <button type="button" class="small-btn" id="logout" data-t>Log out</button>
+
+            </div>
+
+            <div id="account-forms">
+
+                <h2 data-t>Log in</h2>
+
+                <form class="admin-form" onsubmit="return false" id="user-login-form">
+
+                    <label for="login-email" data-t>Email</label>
+                    <input type="email" id="login-email" name="email" autocomplete="username" required>
+
+                    <label for="login-password" data-t>Password</label>
+                    <input type="password" id="login-password" name="password" autocomplete="current-password" required>
+
+                    <button type="submit" data-t>Log in</button>
+                    <p class="form-message" role="status"></p>
+
+                </form>
+
+                <h3 data-t>New here? Create an account</h3>
+
+                <form class="admin-form" onsubmit="return false" id="signup-form">
+
+                    <label for="signup-name" data-t>Your name</label>
+                    <input type="text" id="signup-name" name="name" maxlength="80" autocomplete="name" required>
+
+                    <label for="signup-email" data-t>Email</label>
+                    <input type="email" id="signup-email" name="email" autocomplete="username" required>
+
+                    <label for="signup-password" data-t>Password (8 characters or more)</label>
+                    <input type="password" id="signup-password" name="password" minlength="8" autocomplete="new-password" required>
+
+                    <button type="submit" data-t>Sign up</button>
+                    <p class="form-message" role="status"></p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+    <footer>
+
+        <div>
+            <strong data-t>Terbol green land</strong>
+            <p data-t>News, stores and events of Terbol, Lebanon.</p>
+        </div>
+
+        <div>
+            <strong data-t>Pages</strong>
+            <a href="news.html" data-t>News</a>
+            <a href="stores.html" data-t>Stores</a>
+            <a href="party.html" data-t>Events</a>
+            <a href="gallery.html" data-t>Gallery</a>
+            <a href="numbers.html" data-t>Important numbers</a>
+            <a href="terbolmap.html" data-t>Map</a>
+        </div>
+
+        <div>
+            <strong data-t>Terbol Municipality</strong>
+            <a href="tel:+9618955588" dir="ltr">08 955 588</a>
+            <a href="https://www.instagram.com/terbol_municipality/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.facebook.com/share/1A7TzZAGGS/" target="_blank" rel="noopener">Facebook</a>
+        </div>
+
+    </footer>
+
+</body>
+</html>

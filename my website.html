@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="language.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="supabase-config.js" defer></script>
+    <script src="my website 3.js" defer></script>
+    <link rel="stylesheet" href="my website 1.css">
+    <title>Home | Terbol green land</title>
+</head>
+<body>
+
+    <header>
+
+      <a class="site-name" href="my website.html" data-t>Terbol green land</a>
+
+      <button type="button" id="language-btn">عربي</button>
+      <button type="button" id="menu-btn" aria-expanded="false" aria-controls="menu" data-t>Menu</button>
+
+      <nav id="menu">
+         <a href="my website.html" aria-current="page" data-t>Home</a>
+         <a href="news.html" data-t>News</a>
+         <a href="activities.html" data-t>Activities</a>
+         <a href="stores.html" data-t>Stores</a>
+         <a href="party.html" data-t>Events</a>
+         <a href="gallery.html" data-t>Gallery</a>
+         <a href="numbers.html" data-t>Numbers</a>
+         <a href="comments.html" data-t>Comments</a>
+         <a href="account.html" data-t>Account</a>
+      </nav>
+
+    </header>
+
+    <main>
+
+        <section class="hero">
+
+            <h1 data-t>Welcome to Terbol</h1>
+
+            <p class="only-en">Terbol is one of Lebanon’s beautiful villages, known for its lush greenery, peaceful atmosphere, and wide open spaces.</p>
+            <p class="only-ar">تُعتبر تربل من القرى اللبنانية الجميلة التي تتميّز بطبيعتها الخضراء، وأجوائها الهادئة، ومساحاتها الواسعة.</p>
+
+            <div>
+                <a class="btn" href="news.html" data-t>See the latest news</a>
+                <a class="btn btn-light" href="terbolmap.html" data-t>Explore the map</a>
+            </div>
+
+        </section>
+
+        <section class="today">
+
+            <div>
+                <small data-t>Weather in Terbol</small>
+                <strong id="weather-now">...</strong>
+                <small id="weather-more"></small>
+            </div>
+
+            <div>
+                <small data-t>Next event</small>
+                <strong id="next-event">...</strong>
+                <small id="next-event-more"></small>
+                <small><a href="party.html" data-t>All events</a></small>
+            </div>
+
+        </section>
+
+        <section class="page">
+
+            <div class="section-title">
+                <h2 data-t>Latest news</h2>
+                <a href="news.html" data-t>All news</a>
+            </div>
+
+            <div id="home-news" class="home-news"></div>
+
+        </section>
+
+        <section class="page">
+
+            <h2 data-t>Explore the village</h2>
+
+            <div class="explore">
+                <a href="stores.html"><img src="photos/stairs.jpg" alt=""><strong data-t>Stores</strong> <span data-t>Phone numbers and addresses</span></a>
+                <a href="activities.html"><img src="photos/horses.jpg" alt=""><strong data-t>Activities</strong> <span data-t>What to do in Terbol</span></a>
+                <a href="party.html"><img src="photos/wheat.jpg" alt=""><strong data-t>Events</strong> <span data-t>Dates and places</span></a>
+                <a href="gallery.html"><img src="photos/lettuce.jpg" alt=""><strong data-t>Gallery</strong> <span data-t>Photos of the village</span></a>
+            </div>
+
+        </section>
+
+        <section class="page about">
+
+            <img src="photos/old-house.jpg" alt="Old house with wooden shutters" loading="lazy">
+
+            <div>
+
+            <h2 data-t>About Terbol</h2>
+
+            <p id="DESCRIPTION" class="only-en">Terbol is one of Lebanon’s beautiful villages, known for its lush greenery, peaceful atmosphere, and wide open spaces. Surrounded by agricultural lands and green fields, it offers a perfect blend of rural beauty and tranquility. Terbol is a place where visitors can enjoy nature, escape the noise of busy cities, and experience the simplicity of village life. With its welcoming people and charming landscapes, Terbol is a wonderful place worth visiting and exploring.</p>
+            <p id="description" class="only-ar">تُعتبر تربل من القرى اللبنانية الجميلة التي تتميّز بطبيعتها الخضراء، وأجوائها الهادئة، ومساحاتها الواسعة. تجمع بين جمال الريف وسكينة الحياة، حيث تحيط بها الأراضي الزراعية والسهول الخضراء، وتمنح زوّارها شعورًا بالراحة والابتعاد عن ضجيج المدن. تتميّز تربل أيضًا بأهلها الطيّبين، وببساطة الحياة فيها، ما يجعلها مكانًا مميزًا يستحق الزيارة والاستكشاف.</p>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+    <footer>
+
+        <div>
+            <strong data-t>Terbol green land</strong>
+            <p data-t>News, stores and events of Terbol, Lebanon.</p>
+            <small class="weather-credit"><span data-t>Weather data:</span> <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></small>
+        </div>
+
+        <div>
+            <strong data-t>Pages</strong>
+            <a href="news.html" data-t>News</a>
+            <a href="stores.html" data-t>Stores</a>
+            <a href="party.html" data-t>Events</a>
+            <a href="gallery.html" data-t>Gallery</a>
+            <a href="numbers.html" data-t>Important numbers</a>
+            <a href="terbolmap.html" data-t>Map</a>
+        </div>
+
+        <div>
+            <strong data-t>Terbol Municipality</strong>
+            <a href="tel:+9618955588" dir="ltr">08 955 588</a>
+            <a href="https://www.instagram.com/terbol_municipality/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.facebook.com/share/1A7TzZAGGS/" target="_blank" rel="noopener">Facebook</a>
+        </div>
+
+    </footer>
+
+</body>
+</html>
