@@ -104,8 +104,8 @@ function getWeatherName(code) {
   return t("Rain");
 }
 
-async function loadWeather() {
-  const now = document.getElementById("weather-now");
+// Asks for the weather up to 3 times, because the free service is sometimes busy.
+async function getWeather(tries = 3) {
   try {
     const response = await fetch(
       "https://api.open-meteo.com/v1/forecast?latitude=33.82&longitude=35.98" +
@@ -113,7 +113,18 @@ async function loadWeather() {
         "&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FBeirut&forecast_days=1"
     );
     if (!response.ok) throw new Error("Weather error " + response.status);
-    const { current, daily } = await response.json();
+    return await response.json();
+  } catch (error) {
+    if (tries <= 1) throw error;
+    await new Promise((resolve) => setTimeout(resolve, 3000)); // wait 3 seconds
+    return getWeather(tries - 1);
+  }
+}
+
+async function loadWeather() {
+  const now = document.getElementById("weather-now");
+  try {
+    const { current, daily } = await getWeather();
     const high = Math.round(daily.temperature_2m_max[0]);
     const low = Math.round(daily.temperature_2m_min[0]);
     const wind = Math.round(current.wind_speed_10m);
@@ -121,7 +132,7 @@ async function loadWeather() {
     document.getElementById("weather-more").textContent =
       `${t("High")} ${high}° · ${t("Low")} ${low}° · ${t("Wind")} ${wind} ${t("km/h")}`;
   } catch (error) {
-    console.error(error);
+    console.warn(error.message);
     now.textContent = t("Not available now");
   }
 }
