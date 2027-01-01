@@ -271,3 +271,52 @@ create policy "Terbol users add photos" on storage.objects
 create policy "Terbol users delete own photos" on storage.objects
   for delete to authenticated
   using (bucket_id = 'images' and name like 'gallery/' || (select auth.uid()) || '/%');
+
+-- 6. STRONGER SECURITY ----------------------------------------------------
+-- An admin must also write the code from an app on the phone.
+-- If an admin loses the phone, run this with the right email, then log in
+-- and scan a new picture:
+--   delete from auth.mfa_factors
+--   where user_id = (select id from auth.users where email = 'PUT-THE-EMAIL-HERE');
+
+create or replace function public.is_admin_account()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (select 1 from public.admins where user_id = (select auth.uid()));
+$$;
+revoke execute on function public.is_admin_account() from public, anon;
+grant execute on function public.is_admin_account() to authenticated;
+
+-- "aal2" = the user wrote the password AND the code of the phone app.
+create or replace function public.is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select coalesce((select auth.jwt()) ->> 'aal', '') = 'aal2'
+    and exists (select 1 from public.admins where user_id = (select auth.uid()));
+$$;
+
+-- Maximum 10 comments per user in 24 hours.
+create or replace function public.can_comment()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select count(*) < 10
+  from public.comments
+  where user_id = (select auth.uid()) and created_at > now() - interval '24 hours';
+$$;
+revoke execute on function public.can_comment() from public, anon;
+grant execute on function public.can_comment() to authenticated;
+
+alter policy "Users can send a comment" on public.comments
+  with check (approved = false and user_id = (select auth.uid()) and (select public.can_comment()));

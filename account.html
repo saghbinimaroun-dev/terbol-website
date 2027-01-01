@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Security: the browser runs only the scripts of this website, and talks only to these addresses. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://djklrqpjkcwdrvgfpbde.supabase.co; connect-src 'self' https://djklrqpjkcwdrvgfpbde.supabase.co https://api.open-meteo.com; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
     <script src="language.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="supabase-library.js" defer></script>
     <script src="supabase-config.js" defer></script>
     <script src="my website 3.js" defer></script>
     <link rel="stylesheet" href="my website 1.css">
@@ -46,7 +48,7 @@
                 <p id="account-name"></p>
                 <p id="admin-link" hidden><a href="admin.html" data-t>Open the Admin Dashboard</a></p>
 
-                <button type="button" class="small-btn" id="logout" data-t>Log out</button>
+                <button type="button" class="small-btn logout" id="logout" data-t>Log out</button>
 
             </div>
 
@@ -54,7 +56,7 @@
 
                 <h2 data-t>Log in</h2>
 
-                <form class="admin-form" onsubmit="return false" id="user-login-form">
+                <form class="admin-form" method="dialog" id="user-login-form">
 
                     <label for="login-email" data-t>Email</label>
                     <input type="email" id="login-email" name="email" autocomplete="username" required>
@@ -69,7 +71,7 @@
 
                 <h3 data-t>New here? Create an account</h3>
 
-                <form class="admin-form" onsubmit="return false" id="signup-form">
+                <form class="admin-form" method="dialog" id="signup-form">
 
                     <label for="signup-name" data-t>Your name</label>
                     <input type="text" id="signup-name" name="name" maxlength="80" autocomplete="name" required>

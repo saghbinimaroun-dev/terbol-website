@@ -42,6 +42,9 @@ function explainError(error) {
   if (text.includes("already registered")) {
     return t("This email already has an account. Log in instead.");
   }
+  if (text.includes("Invalid TOTP code")) {
+    return t("The code is wrong or too old. Write the new code from the app.");
+  }
   if (text.includes("Failed to fetch") || text.includes("NetworkError")) {
     return t("Could not reach the database. Check your internet connection.");
   }
@@ -483,7 +486,12 @@ function handleForm(form, action) {
 async function sendComment(form) {
   const message = form.elements.message.value.trim();
   if (!message) throw new Error(t("Please write your comment."));
-  await run(db.from("comments").insert({ name: getUserName(), message }));
+  try {
+    await run(db.from("comments").insert({ name: getUserName(), message }));
+  } catch (error) {
+    if (!error.message.includes("row-level security")) throw error;
+    throw new Error(t("You can send up to 10 comments per day. Please try again tomorrow."));
+  }
   form.reset();
   await loadPublicComments(document.getElementById("comment-list"));
   return t("Thank you! Your comment will appear after an admin approves it.");
@@ -516,9 +524,11 @@ async function logInUser(form) {
 }
 
 function setUpLogout() {
-  document.getElementById("logout").addEventListener("click", async () => {
-    await db.auth.signOut();
-    location.reload();
+  document.querySelectorAll(".logout").forEach((button) => {
+    button.addEventListener("click", async () => {
+      await db.auth.signOut();
+      location.reload();
+    });
   });
 }
 
@@ -529,7 +539,7 @@ async function startAccountPage() {
   document.getElementById("account-forms").hidden = true;
   document.getElementById("account-info").hidden = false;
   document.getElementById("account-name").textContent = `${getUserName()} (${currentUser.email})`;
-  document.getElementById("admin-link").hidden = !(await run(db.rpc("is_admin")));
+  document.getElementById("admin-link").hidden = !(await run(db.rpc("is_admin_account")));
 }
 
 // ---------- Admin page ----------
@@ -654,12 +664,50 @@ async function loadAdminList(table) {
   return items;
 }
 
-async function openDashboard() {
-  // This only decides what to show. The real protection is in database.sql.
-  if (!(await run(db.rpc("is_admin")))) {
-    throw new Error(t("This account is not an admin."));
+// ---------- The code from the phone ----------
+
+let phoneAppId = null; // the phone app that gives the codes
+
+// Asks the admin for the code. The first time, it also shows the picture to scan.
+async function askForCode() {
+  const { all, totp } = await run(db.auth.mfa.listFactors());
+  if (totp.length > 0) {
+    phoneAppId = totp[0].id;
+  } else {
+    // Remove an old setup that was never finished, then start a new one.
+    for (const old of all) await run(db.auth.mfa.unenroll({ factorId: old.id }));
+    const setup = await run(db.auth.mfa.enroll({ factorType: "totp", issuer: "Terbol website" }));
+    phoneAppId = setup.id;
+    // The picture is SVG text. Encoding it keeps signs like # from breaking it.
+    const svg = setup.totp.qr_code.replace(/^data:[^,]*,/, "");
+    document.getElementById("code-picture").src = "data:image/svg+xml," + encodeURIComponent(svg);
+    document.getElementById("code-key").textContent = setup.totp.secret;
+    document.getElementById("code-setup").hidden = false;
   }
   document.getElementById("login-section").hidden = true;
+  document.getElementById("code-section").hidden = false;
+  document.getElementById("code").focus();
+}
+
+async function checkCode(form) {
+  const code = form.elements.code.value.replace(/\s/g, "");
+  form.reset();
+  await run(db.auth.mfa.challengeAndVerify({ factorId: phoneAppId, code }));
+  await openDashboard();
+  return "";
+}
+
+async function openDashboard() {
+  // This only decides what to show. The real protection is in database.sql.
+  if (!(await run(db.rpc("is_admin_account")))) {
+    throw new Error(t("This account is not an admin."));
+  }
+  if (!(await run(db.rpc("is_admin")))) {
+    await askForCode();
+    return;
+  }
+  document.getElementById("login-section").hidden = true;
+  document.getElementById("code-section").hidden = true;
   document.getElementById("dashboard").hidden = false;
   for (const list of document.querySelectorAll("[data-admin-list]")) {
     const table = list.dataset.adminList;
@@ -708,7 +756,10 @@ async function start() {
 
   // The forms work first, so they can always answer, even without a connection.
   connection = connect();
-  if (loginForm) handleForm(loginForm, logIn);
+  if (loginForm) {
+    handleForm(loginForm, logIn);
+    handleForm(document.getElementById("code-form"), checkCode);
+  }
   if (commentForm) handleForm(commentForm, sendComment);
   const photoForm = document.getElementById("photo-form");
   if (photoForm) handleForm(photoForm, sendPhotos);

@@ -680,6 +680,16 @@ button:disabled {
     cursor: pointer;
 }
 
+#code-picture {
+    display: block;
+    padding: 10px;
+    background-color: white;
+}
+
+#code-key {
+    overflow-wrap: anywhere;
+}
+
 .small-btn:hover {
     background-color: #dfead8;
 }

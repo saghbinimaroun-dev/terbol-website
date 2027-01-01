@@ -146,6 +146,19 @@ const ARABIC = {
   // Admin
   "Admin Login": "دخول المسؤول",
   "Admin Dashboard": "لوحة الإدارة",
+  "Code from your phone": "الرمز من هاتفك",
+  "Do this once. It protects the website even if somebody knows your password.":
+    "افعل هذا مرة واحدة. يحمي الموقع حتى لو عرف أحدهم كلمة المرور.",
+  "Install Google Authenticator on your phone.": "ثبّت تطبيق Google Authenticator على هاتفك.",
+  "In the app, press + and scan this picture.": "في التطبيق، اضغط + وامسح هذه الصورة.",
+  "Write the 6 numbers that the app shows.": "اكتب الأرقام الستة التي يعرضها التطبيق.",
+  "You cannot scan? Write this key in the app:": "لا يمكنك المسح؟ اكتب هذا المفتاح في التطبيق:",
+  "The 6 numbers from the app": "الأرقام الستة من التطبيق",
+  Continue: "متابعة",
+  "The code is wrong or too old. Write the new code from the app.":
+    "الرمز خاطئ أو قديم. اكتب الرمز الجديد من التطبيق.",
+  "You can send up to 10 comments per day. Please try again tomorrow.":
+    "يمكنك إرسال 10 تعليقات في اليوم كحد أقصى. حاول مجددًا غدًا.",
   "Welcome to Terbol Green Land Administration": "أهلًا بك في إدارة موقع تربل",
   "News Title": "عنوان الخبر",
   "News Title in Arabic": "عنوان الخبر بالعربية",

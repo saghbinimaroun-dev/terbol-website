@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Security: the browser runs only the scripts of this website, and talks only to these addresses. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://djklrqpjkcwdrvgfpbde.supabase.co; connect-src 'self' https://djklrqpjkcwdrvgfpbde.supabase.co https://api.open-meteo.com; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
     <script src="language.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="supabase-library.js" defer></script>
     <script src="supabase-config.js" defer></script>
     <script src="my website 3.js" defer></script>
     <link rel="stylesheet" href="my website 1.css">
@@ -41,7 +43,7 @@
 
             <p id="page-check" data-t>Loading... If this message stays here, the page is not working. Extract the zip file first, then open this page again from the new folder.</p>
 
-            <form class="admin-form" onsubmit="return false" id="login-form">
+            <form class="admin-form" method="dialog" id="login-form">
 
                 <label for="login-email" data-t>Email</label>
                 <input type="email" id="login-email" name="email" autocomplete="username" required>
@@ -56,13 +58,42 @@
 
         </section>
 
+        <section class="admin-dashboard" id="code-section" hidden>
+
+            <h2 data-t>Code from your phone</h2>
+
+            <div id="code-setup" hidden>
+                <p data-t>Do this once. It protects the website even if somebody knows your password.</p>
+                <ol>
+                    <li data-t>Install Google Authenticator on your phone.</li>
+                    <li data-t>In the app, press + and scan this picture.</li>
+                    <li data-t>Write the 6 numbers that the app shows.</li>
+                </ol>
+                <img id="code-picture" alt="" width="200" height="200">
+                <p><span data-t>You cannot scan? Write this key in the app:</span> <strong id="code-key" dir="ltr"></strong></p>
+            </div>
+
+            <form class="admin-form" method="dialog" id="code-form">
+
+                <label for="code" data-t>The 6 numbers from the app</label>
+                <input type="text" id="code" name="code" inputmode="numeric" autocomplete="one-time-code" dir="ltr" required>
+
+                <button type="submit" data-t>Continue</button>
+                <p class="form-message" role="status"></p>
+
+            </form>
+
+            <button type="button" class="small-btn logout" data-t>Log out</button>
+
+        </section>
+
         <section class="admin-dashboard" id="dashboard" hidden>
 
             <h2 data-t>Admin Dashboard</h2>
 
             <p data-t>Welcome to Terbol Green Land Administration</p>
 
-            <button type="button" class="small-btn" id="logout" data-t>Log out</button>
+            <button type="button" class="small-btn logout" id="logout" data-t>Log out</button>
 
             <p class="dashboard-links">
                 <a href="#news-section" data-t>News</a>
@@ -74,7 +105,7 @@
 
             <h3 id="news-section" data-t>News</h3>
 
-            <form class="admin-form" onsubmit="return false" id="news-form" data-table="news">
+            <form class="admin-form" method="dialog" id="news-form" data-table="news">
 
                 <label for="news-title" data-t>News Title</label>
                 <input type="text" id="news-title" name="title" required>
@@ -108,7 +139,7 @@
 
             <h3 id="activities-section" data-t>Activities</h3>
 
-            <form class="admin-form" onsubmit="return false" id="activities-form" data-table="activities">
+            <form class="admin-form" method="dialog" id="activities-form" data-table="activities">
 
                 <label for="activities-title" data-t>Title</label>
                 <input type="text" id="activities-title" name="title" required>
@@ -139,7 +170,7 @@
 
             <h3 id="stores-section" data-t>Stores</h3>
 
-            <form class="admin-form" onsubmit="return false" id="stores-form" data-table="stores">
+            <form class="admin-form" method="dialog" id="stores-form" data-table="stores">
 
                 <label for="stores-name" data-t>Store Name</label>
                 <input type="text" id="stores-name" name="name" required>
@@ -170,7 +201,7 @@
 
             <h3 id="events-section" data-t>Events</h3>
 
-            <form class="admin-form" onsubmit="return false" id="events-form" data-table="events">
+            <form class="admin-form" method="dialog" id="events-form" data-table="events">
 
                 <label for="events-title" data-t>Title</label>
                 <input type="text" id="events-title" name="title" required>

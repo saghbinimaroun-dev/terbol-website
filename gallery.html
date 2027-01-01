@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Security: the browser runs only the scripts of this website, and talks only to these addresses. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://djklrqpjkcwdrvgfpbde.supabase.co; connect-src 'self' https://djklrqpjkcwdrvgfpbde.supabase.co https://api.open-meteo.com; frame-src https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
     <script src="language.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="supabase-library.js" defer></script>
     <script src="supabase-config.js" defer></script>
     <script src="my website 3.js" defer></script>
     <link rel="stylesheet" href="my website 1.css">
@@ -43,7 +45,7 @@
 
             <p id="login-note"><a href="account.html" data-t>Log in or sign up to add your photos</a></p>
 
-            <form class="admin-form" id="photo-form" onsubmit="return false" hidden>
+            <form class="admin-form" id="photo-form" method="dialog" hidden>
 
                 <label for="photo-files" data-t>Add your photos</label>
                 <input type="file" id="photo-files" name="photos" accept="image/jpeg,image/png,image/webp" multiple required>
